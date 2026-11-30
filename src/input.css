@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-purple: #685bc7;
+  --color-purple-dark: #3b2caa;
+  --color-yellow: #ffc72c;
+  --color-orange: #ff6720;
+  --color-ink: #333;
+  --color-ink-soft: #666;
+  --color-line: #ebebeb;
+  --color-focus: #4a90e2;
+
+  --font-heading: 'Asap', sans-serif;
+  --font-script: 'Just Another Hand', cursive;
+  --font-body: 'Lato', sans-serif;
+  --font-quote: 'Open Sans', sans-serif;
+
+  /* --background-image-* tokens become bg-* utilities: this one is bg-hero.
+     The gradient layer is the fallback under the photo (purple, then white
+     where the wave ends) and hides any sub-pixel gap along the bottom edge.
+     The path is relative to the BUILT file, dist/output.css. */
+  --background-image-hero:
+    url('../assets/images/hero-bg.jpg'),
+    linear-gradient(var(--color-purple) 70%, var(--color-white) 70%);
+
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Base layer — element defaults that would be noisy as utilities
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Layout values that change at a breakpoint and are reused in calc(). */
+    --header-height: 2.75rem;
+    --logo-size: 10.5rem;
+
+    /* 80rem is Tailwind's xl breakpoint: where the full nav bar appears. */
+    @media (width >= 80rem) {
+      --header-height: 5.875rem;
+      --logo-size: 11.25rem;
+    }
+  }
+}
+
+
+@utility icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

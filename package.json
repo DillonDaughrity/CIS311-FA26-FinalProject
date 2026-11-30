@@ -1,0 +1,15 @@
+{
+  "name": "snacknwaffles-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Snack'n Waffles product page built with Tailwind CSS v4",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "solution": "tailwindcss -i ./src/input-completed.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
