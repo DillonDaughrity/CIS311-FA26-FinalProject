@@ -9,7 +9,6 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-gray-300: oklch(87.2% 0.01 258.338);
-    --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
     --text-2xl: 1.5rem;
@@ -176,6 +175,26 @@
   .visible {
     visibility: visible;
   }
+  .photo-band-img {
+    width: 100%;
+    height: 140%;
+    object-fit: cover;
+    display: block;
+    --shift: 30%;
+    animation: drift linear both;
+    animation-timeline: --band;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -25%;
+    bottom: -25%;
+  }
+  .photo-band {
+    height: 70vh;
+    overflow: clip;
+    view-timeline: --band;
+    position: relative;
+  }
   .absolute {
     position: absolute;
   }
@@ -185,14 +204,14 @@
   .inset-0 {
     inset: 0px;
   }
-  .inset-1\/2 {
-    inset: calc(1 / 2 * 100%);
-  }
   .top-0 {
     top: 0px;
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
+  }
+  .z-50 {
+    z-index: 50;
   }
   .flex {
     display: flex;
@@ -220,24 +239,11 @@
   .h-\(--header-height\) {
     height: var(--header-height);
   }
-  .h-1 {
-    height: var(--spacing);
-  }
-  .h-160 {
-    height: calc(var(--spacing) * 160);
-  }
-  .w-5 {
-    width: calc(var(--spacing) * 5);
-  }
   .w-50 {
     width: calc(var(--spacing) * 50);
   }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-  .translate-x-1\/2 {
-    --tw-translate-x: calc(1 / 2 * 100%);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .transform {
@@ -253,17 +259,11 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .bg-black {
-    background-color: var(--color-black);
-  }
   .bg-gray-300 {
     background-color: var(--color-gray-300);
   }
   .bg-purple {
     background-color: var(--color-purple);
-  }
-  .bg-white {
-    background-color: var(--color-white);
   }
   .fill-current {
     fill: currentcolor;
@@ -271,18 +271,12 @@
   .stroke-current {
     stroke: currentcolor;
   }
-  .stroke-1 {
-    stroke-width: 1;
-  }
   .stroke-2 {
     stroke-width: 2;
   }
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-purple {
-    color: var(--color-purple);
   }
   .text-white {
     color: var(--color-white);
@@ -325,6 +319,14 @@
       --header-height: 5.875rem;
       --logo-size: 11.25rem;
     }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(calc(var(--shift) * -1));
+  }
+  to {
+    transform: translateY(var(--shift));
   }
 }
 @property --tw-translate-x {
