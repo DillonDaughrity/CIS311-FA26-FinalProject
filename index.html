@@ -83,6 +83,12 @@
       <a href="#" class="absolute top-0 w-50 left-1/2 -translate-x-1/2">
         <img src="assets/images/logo.png" alt="" />
       </a>
+
+      <button class="text-2xl right-3">
+        <svg class="stroke-current stroke-2 icon">
+          <use href="#icon-search" />
+        </svg>
+      </button>
     </header>
 
     <!-- ===================== MOBILE MENU (native dialog) ===================== -->
@@ -90,30 +96,30 @@
     <main id="main">
       <!-- ===================== HERO ===================== -->
       <section class="bg-purple text-white mt-(--header-height) flex">
-        <img src="assets/images/hero-waffle.png" alt="" class="w-[30%]" />
+        <img src="assets/images/hero-waffle.png" alt="" class="hidden xl:block w-[30%] duration-300 hover:scale-110 hover:rotate-5" />
 
-        <div class="pt-40 text-center">
+        <div class="pt-40 text-center flex flex-col gap-16">
           <h1 class="font-heading font-bold text-8xl">WILD BLUEBERRY</h1>
           <h2 class="font-script font-bold text-5xl">
             READY TO EAT, ALREADY SWEET!
           </h2>
         </div>
 
-        <img src="assets/images/hero-pack.png" alt="" class="w-[30%]" />
+        <img src="assets/images/hero-pack.png" alt="" class="hidden xl:block w-[30%] duration-300 hover:scale-110 hover:rotate-5" />
       </section>
 
       <!-- ===================== PRODUCT ===================== -->
       <section class="bg-white">
-        <h2 class="text-purple font-heading font-bold text-4xl">
+        <h2 class="text-purple font-heading font-bold text-6xl">
           Wild Blueberry!
         </h2>
-        <p>
+        <p class="text-xl">
           Phenomenal flavor, straight out of the freezer! Snack'n Waffles are
           ready to eat, already sweet making them the perfect breakfast, lunch
           and snack, no matter how much else you have on your plate!
         </p>
 
-        <ul>
+        <ul class="">
           <li>6 individually wrapped Snack'n Waffles per box</li>
           <li>42% less sugar than waffles with syrup</li>
           <li>5g of protein</li>
@@ -124,7 +130,7 @@
       </section>
 
       <!-- ===================== PARALLAX BANNER ===================== -->
-      <section class="photo-band">
+      <section class="photo-band hidden md:block">
         <img
           src="assets/images/lunchbox-banner.jpg"
           alt=""
@@ -133,37 +139,48 @@
       </section>
 
       <!-- ===================== MORE FLAVORS ===================== -->
-      <section>
-        <h2>MORE FLAVORS TO LOVE</h2>
+      <section class="bg-white flex flex-col items-center py-20">
+        <h2 class="text-purple font-heading font-semibold text-2xl md:text-3xl">
+          MORE FLAVORS TO LOVE
+        </h2>
 
-        <div class="flex">
-          <img
-            src="assets/images/flavor-buttery-maple-box.png"
-            alt=""
-            class="block w-[30%]"
-          />
-          <img
-            src="assets/images/flavor-sweet-cinnamon-box.png"
-            alt=""
-            class="block w-[30%]"
-          />
+        <div class="flex flex-col md:flex-row md:justify-around items-center">
+          <a
+            href="https://snacknwaffles.com/products/butterymaple"
+            class="block w-[70%] md:w-[35%] duration-300 hover:scale-110"
+            ><img src="assets/images/flavor-buttery-maple-box.png" alt="" />
+          </a>
+          <a
+            href="https://snacknwaffles.com/products/sweetcinnamon"
+            class="block w-[70%] md:w-[35%] duration-300 hover:scale-110"
+            ><img src="assets/images/flavor-sweet-cinnamon-box.png" alt="" />
+          </a>
         </div>
       </section>
       <!-- ===================== TESTIMONIALS ===================== -->
     </main>
 
     <!-- ===================== FOOTER ===================== -->
-    <footer class="bg-purple text-white font-heading flex flex-col items-center py-10 gap-8">
+    <footer
+      class="bg-purple text-white font-heading flex flex-col items-center py-10 gap-8"
+    >
       <div class="flex flex-col gap-4">
         <h3 class="text-2xl font-semibold">STAY IN TOUCH</h3>
-        <div><input type="email" placeholder="enter your email" class="border border-white"></div>
+        <div>
+          <input
+            type="email"
+            placeholder="enter your email"
+            class="border border-white"
+          />
+        </div>
         <button class="bg-orange cursor-pointer">SUBSCRIBE</button>
       </div>
 
-
       <nav aria-label="Footer">
         <ul class="flex gap-8 justify-center text-2xl font-bold">
-          <li><a class="hover:opacity-70 flex-1" href="#">SNACK'N WAFFLES</a></li>
+          <li>
+            <a class="hover:opacity-70 flex-1" href="#">SNACK'N WAFFLES</a>
+          </li>
           <li><a class="hover:opacity-70" href="#">STUFFED</a></li>
           <li><a class="hover:opacity-70" href="#">FIND US</a></li>
           <li><a class="hover:opacity-70" href="#">FOOD SERVICE</a></li>
@@ -225,7 +242,9 @@
         Stuffed Snack'n Waffles: Protected by U.S. Patent US 11,910,799 &amp;
         other pending patent applications.
       </p>
-      <p class="font-bold text-sm">&copy; SNACK'N WAFFLES <span data-year>2026</span></p>
+      <p class="font-bold text-sm">
+        &copy; SNACK'N WAFFLES <span data-year>2026</span>
+      </p>
     </footer>
   </body>
 </html>

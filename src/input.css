@@ -63,7 +63,7 @@
 }
 
 @utility photo-band {
-  height: 70vh;
+  height: 100vh;
   overflow: clip;
   view-timeline: --band;
   position: relative;
