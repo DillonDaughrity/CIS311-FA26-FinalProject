@@ -74,9 +74,9 @@
 
       <nav class="hidden xl:block font-heading text-xl font-black">
         <div class="flex gap-5 ml-10">
-          <a href="#">SNACK'N WAFFLES</a>
-          <a href="#">STUFFED WAFFLES</a>
-          <a href="#">FOOD SERVICE</a>
+          <a href="#" class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line">SNACK'N WAFFLES</a>
+          <a href="#" class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line">STUFFED WAFFLES</a>
+          <a href="#" class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line">FOOD SERVICE</a>
         </div>
       </nav>
 
@@ -96,17 +96,17 @@
     <main id="main">
       <!-- ===================== HERO ===================== -->
       <section
-        class="bg-[url('/assets/images/hero-bg.jpg')] pb-40 bg-cover text-white mt-(--header-height) flex"
+        class="bg-[url('/assets/images/hero-bg.jpg')] pb-40 px-10 bg-cover text-white mt-(--header-height) flex justify-center"
       >
         <img
           src="assets/images/hero-waffle.png"
           alt=""
-          class="hidden lg:block w-[25%] duration-300 hover:scale-108 hover:rotate-5"
+          class="hidden xl:block w-[25%] duration-300 hover:scale-108 hover:rotate-5"
         />
 
         <div class="pt-40 text-center flex flex-col gap-16">
-          <h1 class="font-heading font-bold text-8xl">WILD BLUEBERRY</h1>
-          <h2 class="font-script font-bold text-5xl">
+          <h1 class="font-heading font-bold text-6xl lg:text-8xl">WILD BLUEBERRY</h1>
+          <h2 class="font-script font-bold text-4xl lg:text-5xl">
             READY TO EAT, ALREADY SWEET!
           </h2>
         </div>
@@ -114,27 +114,29 @@
         <img
           src="assets/images/hero-pack.png"
           alt=""
-          class="hidden lg:block w-[30%] duration-300 hover:scale-108 hover:rotate-5"
+          class="hidden xl:block w-[25%] duration-300 hover:scale-108 hover:rotate-5"
         />
       </section>
 
       <!-- ===================== PRODUCT ===================== -->
       <section class="bg-white pb-40 grid grid-cols-1 lg:grid-cols-2">
-        <div>
-          <img src="assets/images/gallery-1.png" alt="">
+        <div class="w-[50%] mx-auto lg:w-full">
+          <img src="assets/images/gallery-1.png" alt=""/>
         </div>
 
         <div class="flex flex-col gap-8 px-[10%]">
-          <h2 class="text-purple font-heading font-bold text-7xl">
+          <h2 class="text-purple font-heading font-bold text-5xl lg:text-7xl">
             Wild Blueberry!
           </h2>
-          <p class="text-xl">
+          <p class="text-lg lg:text-xl">
             Phenomenal flavor, straight out of the freezer! Snack'n Waffles are
             ready to eat, already sweet making them the perfect breakfast, lunch
             and snack, no matter how much else you have on your plate!
           </p>
 
-          <ul class="text-lg pl-10 lg:pl-[10%] list-[circle] flex flex-col gap-4">
+          <ul
+            class="lg:text-lg pl-10 lg:pl-[10%] list-[circle] flex flex-col gap-4"
+          >
             <li>6 individually wrapped Snack'n Waffles per box</li>
             <li>42% less sugar than waffles with syrup</li>
             <li>5g of protein</li>
@@ -211,21 +213,39 @@
             class="border-2 border-white w-full pl-5 py-2 rounded-4xl"
           />
         </div>
-        <button class="bg-orange cursor-pointer px-40 py-2 rounded-4xl">SUBSCRIBE</button>
+        <button class="bg-orange cursor-pointer px-40 py-2 rounded-4xl">
+          S U B S C R I B E
+        </button>
       </div>
 
-      <nav aria-label="Footer">
-        <ul class="text-2xl font-bold text-center grid grid-cols-1 md:grid-cols-2 lg:flex gap-8 lg:justify-center">
-          <li>
-            <a class="hover:opacity-70" href="#">SNACK'N WAFFLES</a>
+      <nav aria-label="Footer" class="text-2xl font-semibold text-center lg:flex gap-8 xl:gap-12 lg:justify-center">
+        <ul
+          class="grid grid-cols-1 md:grid-cols-2 lg:flex gap-8 xl:gap-12"
+        >
+          <li class="transform duration-300 hover:rotate-5 hover:scale-110">
+            <a href="#">SNACK'N WAFFLES</a>
           </li>
-          <li><a class="hover:opacity-70" href="#">STUFFED</a></li>
-          <li><a class="hover:opacity-70" href="#">FIND US</a></li>
-          <li><a class="hover:opacity-70" href="#">FOOD SERVICE</a></li>
-          <li><a class="hover:opacity-70" href="#">ABOUT US</a></li>
-          <li><a class="hover:opacity-70" href="#">FAQ</a></li>
-          <li><a class="hover:opacity-70" href="#">CONTACT</a></li>
+          <li class="transform duration-300 hover:rotate-5 hover:scale-110">
+            <a href="#">STUFFED</a>
+          </li>
+          <li class="transform duration-300 hover:rotate-5 hover:scale-110">
+            <a href="#">FIND US</a>
+          </li>
+          <li class="transform duration-300 hover:rotate-5 hover:scale-110">
+            <a href="#">FOOD SERVICE</a>
+          </li>
+          <li class="transform duration-300 hover:rotate-5 hover:scale-110">
+            <a href="#">ABOUT US</a>
+          </li>
+          <li class="transform duration-300 hover:rotate-5 hover:scale-110">
+            <a href="#">FAQ</a>
+          </li>
+          <!-- <li >
+            
+          </li> -->
         </ul>
+
+          <a href="#" class="mt-8 lg:mt-0 block transform duration-300 hover:rotate-5 hover:scale-110">CONTACT</a>
       </nav>
 
       <img
