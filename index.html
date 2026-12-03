@@ -84,7 +84,7 @@
         <img src="assets/images/logo.png" alt="" />
       </a>
 
-      <button class="text-2xl right-3">
+      <button class="text-2xl hidden xl:block">
         <svg class="stroke-current stroke-2 icon">
           <use href="#icon-search" />
         </svg>
@@ -95,8 +95,14 @@
 
     <main id="main">
       <!-- ===================== HERO ===================== -->
-      <section class="bg-[url('/assets/images/hero-bg.jpg')] bg-cover text-white mt-(--header-height) flex">
-        <img src="assets/images/hero-waffle.png" alt="" class="hidden xl:block w-[30%] duration-300 hover:scale-110 hover:rotate-5" />
+      <section
+        class="bg-[url('/assets/images/hero-bg.jpg')] pb-40 bg-cover text-white mt-(--header-height) flex"
+      >
+        <img
+          src="assets/images/hero-waffle.png"
+          alt=""
+          class="hidden xl:block w-[30%] duration-300 hover:scale-110 hover:rotate-5"
+        />
 
         <div class="pt-40 text-center flex flex-col gap-16">
           <h1 class="font-heading font-bold text-8xl">WILD BLUEBERRY</h1>
@@ -105,28 +111,58 @@
           </h2>
         </div>
 
-        <img src="assets/images/hero-pack.png" alt="" class="hidden xl:block w-[30%] duration-300 hover:scale-110 hover:rotate-5" />
+        <img
+          src="assets/images/hero-pack.png"
+          alt=""
+          class="hidden xl:block w-[30%] duration-300 hover:scale-110 hover:rotate-5"
+        />
       </section>
 
       <!-- ===================== PRODUCT ===================== -->
-      <section class="bg-white">
-        <h2 class="text-purple font-heading font-bold text-6xl">
-          Wild Blueberry!
-        </h2>
-        <p class="text-xl">
-          Phenomenal flavor, straight out of the freezer! Snack'n Waffles are
-          ready to eat, already sweet making them the perfect breakfast, lunch
-          and snack, no matter how much else you have on your plate!
-        </p>
+      <section class="bg-white pb-40 grid grid-cols-1 lg:grid-cols-2">
+        <div></div>
 
-        <ul class="">
-          <li>6 individually wrapped Snack'n Waffles per box</li>
-          <li>42% less sugar than waffles with syrup</li>
-          <li>5g of protein</li>
-          <li>Made in a nut free facility</li>
-          <li>No artificial flavors, preservatives or colors added</li>
-          <li>No high fructose corn syrup</li>
-        </ul>
+        <div class="flex flex-col gap-8 pr-[20%]">
+          <h2 class="text-purple font-heading font-bold text-6xl">
+            Wild Blueberry!
+          </h2>
+          <p class="text-xl">
+            Phenomenal flavor, straight out of the freezer! Snack'n Waffles are
+            ready to eat, already sweet making them the perfect breakfast, lunch
+            and snack, no matter how much else you have on your plate!
+          </p>
+
+          <ul class="text-lg pl-[20%] list-disc flex flex-col gap-4">
+            <li>6 individually wrapped Snack'n Waffles per box</li>
+            <li>42% less sugar than waffles with syrup</li>
+            <li>5g of protein</li>
+            <li>Made in a nut free facility</li>
+            <li>No artificial flavors, preservatives or colors added</li>
+            <li>No high fructose corn syrup</li>
+          </ul>
+
+          <details>
+            <summary class="font-body font-bold">INGREDIENTS</summary>
+            <p>
+              Organic Whole Wheat Flour, Enriched Wheat Flour (Wheat Flour,
+              Niacin, Reduced Iron, Thiamine Mononitrate, Riboflavin, Folic
+              Acid), Beet Sugar, Whole Eggs, Palm Fruit Oil RSPO*, Non-Fat Milk,
+              Blueberry Pieces (Sugar, Organic Wheat Flour, Canola Oil, Wheat
+              Starch, Dextrose, Colored with Fruit Juice, Natural Flavor,
+              Blueberry Solids, Sodium Bicarbonate), Yeast, Butter (Cream,
+              Salt), Salt, Wheat Protein, Natural Flavor, Enzymes. *Certified
+              Sustainable Palm Oil.
+            </p>
+            <h3>CONTAINS: MILK, EGG, AND WHEAT.</h3>
+          </details>
+
+          <details>
+            <summary class="font-body font-bold">NUTRITION</summary>
+            <table>
+              <th>WILD BLUEBERRY RETAIL NUTRITION FACTS</th>
+            </table>
+          </details>
+        </div>
       </section>
 
       <!-- ===================== PARALLAX BANNER ===================== -->
@@ -162,24 +198,24 @@
 
     <!-- ===================== FOOTER ===================== -->
     <footer
-      class="bg-purple text-white font-heading flex flex-col items-center py-10 gap-8"
+      class="bg-purple text-white font-heading flex flex-col items-center py-10 gap-10"
     >
       <div class="flex flex-col gap-4">
-        <h3 class="text-2xl font-semibold">STAY IN TOUCH</h3>
+        <h3 class="text-2xl text-center font-semibold">STAY IN TOUCH</h3>
         <div>
           <input
             type="email"
             placeholder="enter your email"
-            class="border border-white"
+            class="border-2 border-white w-full pl-5 py-2 rounded-4xl"
           />
         </div>
-        <button class="bg-orange cursor-pointer">SUBSCRIBE</button>
+        <button class="bg-orange cursor-pointer px-40 py-2 rounded-4xl">SUBSCRIBE</button>
       </div>
 
       <nav aria-label="Footer">
-        <ul class="flex gap-8 justify-center text-2xl font-bold">
+        <ul class="text-2xl font-bold text-center grid grid-cols-1 md:grid-cols-2 lg:flex gap-8 lg:justify-center">
           <li>
-            <a class="hover:opacity-70 flex-1" href="#">SNACK'N WAFFLES</a>
+            <a class="hover:opacity-70" href="#">SNACK'N WAFFLES</a>
           </li>
           <li><a class="hover:opacity-70" href="#">STUFFED</a></li>
           <li><a class="hover:opacity-70" href="#">FIND US</a></li>
@@ -199,10 +235,10 @@
         loading="lazy"
       />
 
-      <ul class="flex">
+      <ul class="flex gap-8">
         <li>
           <a
-            class=""
+            class="text-4xl"
             href="https://www.instagram.com/snacknwaffles/"
             target="_blank"
             rel="noopener"
@@ -214,7 +250,7 @@
         </li>
         <li>
           <a
-            class=""
+            class="text-4xl"
             href="https://www.facebook.com/SnacknWafflesOfficial"
             target="_blank"
             rel="noopener"
@@ -226,7 +262,7 @@
         </li>
         <li>
           <a
-            class=""
+            class="text-4xl"
             href="https://www.tiktok.com/@snacknwaffles"
             target="_blank"
             rel="noopener"
@@ -238,7 +274,7 @@
         </li>
       </ul>
 
-      <p class="">
+      <p class="text-center px-5">
         Stuffed Snack'n Waffles: Protected by U.S. Patent US 11,910,799 &amp;
         other pending patent applications.
       </p>
