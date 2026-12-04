@@ -74,9 +74,21 @@
 
       <nav class="hidden xl:block font-heading text-xl font-black">
         <div class="flex gap-5 ml-10">
-          <a href="#" class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line">SNACK'N WAFFLES</a>
-          <a href="#" class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line">STUFFED WAFFLES</a>
-          <a href="#" class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line">FOOD SERVICE</a>
+          <a
+            href="#"
+            class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line"
+            >SNACK'N WAFFLES</a
+          >
+          <a
+            href="#"
+            class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line"
+            >STUFFED WAFFLES</a
+          >
+          <a
+            href="#"
+            class="py-5 duration-300 hover:opacity-70 hover:border-b hover:border-line"
+            >FOOD SERVICE</a
+          >
         </div>
       </nav>
 
@@ -93,10 +105,10 @@
 
     <!-- ===================== MOBILE MENU (native dialog) ===================== -->
 
-    <main id="main">
+    <main id="main" class="mt-(--header-height)">
       <!-- ===================== HERO ===================== -->
       <section
-        class="bg-[url('/assets/images/hero-bg.jpg')] pb-40 px-10 bg-cover text-white mt-(--header-height) flex justify-center"
+        class="bg-[url('/assets/images/hero-bg.jpg')] pb-40 px-10 bg-cover text-white flex justify-center"
       >
         <img
           src="assets/images/hero-waffle.png"
@@ -105,7 +117,9 @@
         />
 
         <div class="pt-40 text-center flex flex-col gap-16">
-          <h1 class="font-heading font-bold text-6xl lg:text-8xl">WILD BLUEBERRY</h1>
+          <h1 class="font-heading font-bold text-6xl lg:text-8xl">
+            WILD BLUEBERRY
+          </h1>
           <h2 class="font-script font-bold text-4xl lg:text-5xl">
             READY TO EAT, ALREADY SWEET!
           </h2>
@@ -119,12 +133,153 @@
       </section>
 
       <!-- ===================== PRODUCT ===================== -->
-      <section class="bg-white pb-40 grid grid-cols-1 lg:grid-cols-2">
-        <div class="w-[50%] mx-auto lg:w-full">
-          <img src="assets/images/gallery-1.png" alt=""/>
+      <section class="bg-white px-[5%] pb-40 grid gap-10 lg:gap-20 grid-cols-1 lg:grid-cols-2">
+        <div class="w-[50%] md:w-[75%] mx-auto lg:w-full">
+          <div class="min-w-0" data-carousel>
+            <ul
+              class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none"
+              data-carousel-track
+              tabindex="0"
+              aria-label="Product photos"
+            >
+              <li class="flex-none basis-full snap-center">
+                <img
+                  class="aspect-square w-full object-cover"
+                  src="assets/images/gallery-1.png"
+                  alt="Box of Wild Blueberry Snack'n Waffles"
+                  width="800"
+                  height="800"
+                />
+              </li>
+              <li class="flex-none basis-full snap-center">
+                <img
+                  class="aspect-square w-full object-cover"
+                  src="assets/images/gallery-2.png"
+                  alt="Single wrapped Wild Blueberry waffle"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                />
+              </li>
+              <li class="flex-none basis-full snap-center">
+                <img
+                  class="aspect-square w-full object-cover"
+                  src="assets/images/gallery-3.jpg"
+                  alt="Wrapped waffle packed in a lunch box with fruit"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                />
+              </li>
+              <li class="flex-none basis-full snap-center">
+                <img
+                  class="aspect-square w-full object-cover"
+                  src="assets/images/gallery-4.jpg"
+                  alt="Box of waffles on a kitchen counter"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                />
+              </li>
+              <li class="flex-none basis-full snap-center">
+                <img
+                  class="aspect-square w-full object-cover"
+                  src="assets/images/gallery-5.jpg"
+                  alt="Wild Blueberry waffles falling through the air"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                />
+              </li>
+            </ul>
+
+            <!-- Desktop: thumbnails -->
+            <ul class="mt-1.5 hidden grid-cols-5 gap-1.5 md:grid">
+              <li>
+                <button
+                  class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                  type="button"
+                  data-carousel-go="0"
+                  aria-label="Show photo 1"
+                >
+                  <img
+                    class="aspect-square w-full object-cover"
+                    src="assets/images/gallery-1-thumb.png"
+                    alt=""
+                    width="240"
+                    height="240"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                  type="button"
+                  data-carousel-go="1"
+                  aria-label="Show photo 2"
+                >
+                  <img
+                    class="aspect-square w-full object-cover"
+                    src="assets/images/gallery-2-thumb.png"
+                    alt=""
+                    width="240"
+                    height="240"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                  type="button"
+                  data-carousel-go="2"
+                  aria-label="Show photo 3"
+                >
+                  <img
+                    class="aspect-square w-full object-cover"
+                    src="assets/images/gallery-3-thumb.jpg"
+                    alt=""
+                    width="240"
+                    height="240"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                  type="button"
+                  data-carousel-go="3"
+                  aria-label="Show photo 4"
+                >
+                  <img
+                    class="aspect-square w-full object-cover"
+                    src="assets/images/gallery-4-thumb.jpg"
+                    alt=""
+                    width="240"
+                    height="240"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                  type="button"
+                  data-carousel-go="4"
+                  aria-label="Show photo 5"
+                >
+                  <img
+                    class="aspect-square w-full object-cover"
+                    src="assets/images/gallery-5-thumb.jpg"
+                    alt=""
+                    width="240"
+                    height="240"
+                  />
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div class="flex flex-col gap-8 px-[10%]">
+        <div class="flex flex-col gap-8">
           <h2 class="text-purple font-heading font-bold text-5xl lg:text-7xl">
             Wild Blueberry!
           </h2>
@@ -218,10 +373,11 @@
         </button>
       </div>
 
-      <nav aria-label="Footer" class="text-2xl font-semibold text-center lg:flex gap-8 xl:gap-12 lg:justify-center">
-        <ul
-          class="grid grid-cols-1 md:grid-cols-2 lg:flex gap-8 xl:gap-12"
-        >
+      <nav
+        aria-label="Footer"
+        class="text-2xl font-semibold text-center lg:flex gap-8 xl:gap-12 lg:justify-center"
+      >
+        <ul class="grid grid-cols-1 md:grid-cols-2 lg:flex gap-8 xl:gap-12">
           <li class="transform duration-300 hover:rotate-5 hover:scale-110">
             <a href="#">SNACK'N WAFFLES</a>
           </li>
@@ -245,7 +401,11 @@
           </li> -->
         </ul>
 
-          <a href="#" class="mt-8 lg:mt-0 block transform duration-300 hover:rotate-5 hover:scale-110">CONTACT</a>
+        <a
+          href="#"
+          class="mt-8 lg:mt-0 block transform duration-300 hover:rotate-5 hover:scale-110"
+          >CONTACT</a
+        >
       </nav>
 
       <img

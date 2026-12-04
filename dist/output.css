@@ -31,7 +31,6 @@
     --text-7xl--line-height: 1;
     --text-8xl: 6rem;
     --text-8xl--line-height: 1;
-    --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-black: 900;
@@ -41,10 +40,10 @@
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --color-purple: #685bc7;
+    --color-purple-dark: #3b2caa;
     --color-orange: #ff6720;
-    --color-ink: #333;
-    --color-ink-soft: #666;
     --color-line: #ebebeb;
+    --color-focus: #4a90e2;
     --font-heading: 'Asap', sans-serif;
     --font-script: 'Just Another Hand', cursive;
     --font-body: 'Lato', sans-serif;
@@ -243,11 +242,17 @@
   .z-50 {
     z-index: 50;
   }
+  .mx-\[10\%\] {
+    margin-inline: 10%;
+  }
   .mx-auto {
     margin-inline: auto;
   }
   .mt-\(--header-height\) {
     margin-top: var(--header-height);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
   }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
@@ -276,6 +281,9 @@
   .table {
     display: table;
   }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
   .icon {
     width: 1em;
     height: 1em;
@@ -296,20 +304,26 @@
   .w-\[25\%\] {
     width: 25%;
   }
-  .w-\[30\%\] {
-    width: 30%;
-  }
-  .w-\[40\%\] {
-    width: 40%;
-  }
   .w-\[50\%\] {
     width: 50%;
   }
   .w-\[70\%\] {
     width: 70%;
   }
+  .w-\[75\%\] {
+    width: 75%;
+  }
   .w-full {
     width: 100%;
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-none {
+    flex: none;
+  }
+  .basis-full {
+    flex-basis: 100%;
   }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
@@ -321,11 +335,26 @@
   .cursor-pointer {
     cursor: pointer;
   }
+  .snap-x {
+    scroll-snap-type: x var(--tw-scroll-snap-strictness);
+  }
+  .snap-mandatory {
+    --tw-scroll-snap-strictness: mandatory;
+  }
+  .snap-center {
+    scroll-snap-align: center;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
   .list-\[circle\] {
     list-style-type: circle;
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -339,14 +368,14 @@
   .justify-center {
     justify-content: center;
   }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
-  }
-  .gap-6 {
-    gap: calc(var(--spacing) * 6);
   }
   .gap-8 {
     gap: calc(var(--spacing) * 8);
@@ -354,14 +383,17 @@
   .gap-10 {
     gap: calc(var(--spacing) * 10);
   }
-  .gap-12 {
-    gap: calc(var(--spacing) * 12);
-  }
   .gap-16 {
     gap: calc(var(--spacing) * 16);
   }
-  .self-center {
-    align-self: center;
+  .gap-20 {
+    gap: calc(var(--spacing) * 20);
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overscroll-x-contain {
+    overscroll-behavior-x: contain;
   }
   .rounded-4xl {
     border-radius: var(--radius-4xl);
@@ -411,8 +443,8 @@
   .stroke-2 {
     stroke-width: 2;
   }
-  .p-5 {
-    padding: calc(var(--spacing) * 5);
+  .object-cover {
+    object-fit: cover;
   }
   .px-5 {
     padding-inline: calc(var(--spacing) * 5);
@@ -422,6 +454,9 @@
   }
   .px-40 {
     padding-inline: calc(var(--spacing) * 40);
+  }
+  .px-\[5\%\] {
+    padding-inline: 5%;
   }
   .px-\[10\%\] {
     padding-inline: 10%;
@@ -482,14 +517,6 @@
     font-size: var(--text-6xl);
     line-height: var(--tw-leading, var(--text-6xl--line-height));
   }
-  .text-7xl {
-    font-size: var(--text-7xl);
-    line-height: var(--tw-leading, var(--text-7xl--line-height));
-  }
-  .text-8xl {
-    font-size: var(--text-8xl);
-    line-height: var(--tw-leading, var(--text-8xl--line-height));
-  }
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
@@ -509,10 +536,6 @@
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
-  }
-  .font-medium {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
   }
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
@@ -535,22 +558,35 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
+  .outline-3 {
+    outline-style: var(--tw-outline-style);
+    outline-width: 3px;
+  }
+  .-outline-offset-3 {
+    outline-offset: calc(3px * -1);
+  }
+  .outline-transparent {
+    outline-color: transparent;
+  }
   .transition {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-\[outline-color\] {
+    transition-property: outline-color;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
   }
   .duration-300 {
     --tw-duration: 300ms;
     transition-duration: 300ms;
   }
   @media (hover: hover) {
-    .hover\:scale-105:hover {
-      --tw-scale-x: 105%;
-      --tw-scale-y: 105%;
-      --tw-scale-z: 105%;
-      scale: var(--tw-scale-x) var(--tw-scale-y);
-    }
     .hover\:scale-108:hover {
       --tw-scale-x: 108%;
       --tw-scale-y: 108%;
@@ -566,38 +602,39 @@
     .hover\:rotate-5:hover {
       rotate: 5deg;
     }
-    .hover\:rotate-15:hover {
-      rotate: 15deg;
-    }
-    .hover\:rotate-45:hover {
-      rotate: 45deg;
-    }
     .hover\:border-b:hover {
       border-bottom-style: var(--tw-border-style);
       border-bottom-width: 1px;
     }
-    .hover\:border-ink:hover {
-      border-color: var(--color-ink);
-    }
-    .hover\:border-ink-soft:hover {
-      border-color: var(--color-ink-soft);
-    }
     .hover\:border-line:hover {
       border-color: var(--color-line);
-    }
-    .hover\:border-white:hover {
-      border-color: var(--color-white);
     }
     .hover\:opacity-70:hover {
       opacity: 70%;
     }
+    .hover\:outline-1:hover {
+      outline-style: var(--tw-outline-style);
+      outline-width: 1px;
+    }
+  }
+  .focus-visible\:outline-purple-dark:focus-visible {
+    outline-color: var(--color-purple-dark);
+  }
+  .aria-\[current\=true\]\:outline-focus[aria-current="true"] {
+    outline-color: var(--color-focus);
   }
   @media (width >= 48rem) {
     .md\:block {
       display: block;
     }
+    .md\:grid {
+      display: grid;
+    }
     .md\:w-\[35\%\] {
       width: 35%;
+    }
+    .md\:w-\[75\%\] {
+      width: 75%;
     }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -612,14 +649,6 @@
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
     }
-    .md\:text-5xl {
-      font-size: var(--text-5xl);
-      line-height: var(--tw-leading, var(--text-5xl--line-height));
-    }
-    .md\:text-8xl {
-      font-size: var(--text-8xl);
-      line-height: var(--tw-leading, var(--text-8xl--line-height));
-    }
   }
   @media (width >= 64rem) {
     .lg\:mt-0 {
@@ -631,29 +660,23 @@
     .lg\:flex {
       display: flex;
     }
-    .lg\:w-\[50\%\] {
-      width: 50%;
-    }
-    .lg\:w-\[100\%\] {
-      width: 100%;
-    }
     .lg\:w-full {
       width: 100%;
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1fr\)\] {
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    }
     .lg\:justify-center {
       justify-content: center;
     }
-    .lg\:gap-8 {
-      gap: calc(var(--spacing) * 8);
-    }
-    .lg\:gap-10 {
-      gap: calc(var(--spacing) * 10);
-    }
-    .lg\:gap-12 {
-      gap: calc(var(--spacing) * 12);
+    .lg\:gap-20 {
+      gap: calc(var(--spacing) * 20);
     }
     .lg\:pl-\[10\%\] {
       padding-left: 10%;
@@ -686,19 +709,8 @@
     .xl\:hidden {
       display: none;
     }
-    .xl\:gap-10 {
-      gap: calc(var(--spacing) * 10);
-    }
     .xl\:gap-12 {
       gap: calc(var(--spacing) * 12);
-    }
-    .xl\:text-5xl {
-      font-size: var(--text-5xl);
-      line-height: var(--tw-leading, var(--text-5xl--line-height));
-    }
-    .xl\:text-8xl {
-      font-size: var(--text-8xl);
-      line-height: var(--tw-leading, var(--text-8xl--line-height));
     }
   }
 }
@@ -754,6 +766,11 @@
 @property --tw-skew-y {
   syntax: "*";
   inherits: false;
+}
+@property --tw-scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
 }
 @property --tw-border-style {
   syntax: "*";
@@ -864,6 +881,7 @@
       --tw-rotate-z: initial;
       --tw-skew-x: initial;
       --tw-skew-y: initial;
+      --tw-scroll-snap-strictness: proximity;
       --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-shadow: 0 0 #0000;
