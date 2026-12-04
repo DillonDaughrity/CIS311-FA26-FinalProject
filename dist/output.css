@@ -8,6 +8,11 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-300: oklch(80.9% 0.105 251.813);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
     --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -42,6 +47,7 @@
     --color-purple: #685bc7;
     --color-purple-dark: #3b2caa;
     --color-orange: #ff6720;
+    --color-ink-soft: #666;
     --color-line: #ebebeb;
     --color-focus: #4a90e2;
     --font-heading: 'Asap', sans-serif;
@@ -242,8 +248,32 @@
   .z-50 {
     z-index: 50;
   }
-  .mx-\[10\%\] {
-    margin-inline: 10%;
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .m-2 {
+    margin: calc(var(--spacing) * 2);
+  }
+  .m-3 {
+    margin: calc(var(--spacing) * 3);
+  }
+  .m-52 {
+    margin: calc(var(--spacing) * 52);
   }
   .mx-auto {
     margin-inline: auto;
@@ -310,9 +340,6 @@
   .w-\[70\%\] {
     width: 70%;
   }
-  .w-\[75\%\] {
-    width: 75%;
-  }
   .w-full {
     width: 100%;
   }
@@ -324,6 +351,31 @@
   }
   .basis-full {
     flex-basis: 100%;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .border-separate {
+    border-collapse: separate;
+  }
+  .border-spacing-1 {
+    --tw-border-spacing-x: var(--spacing);
+    --tw-border-spacing-y: var(--spacing);
+    border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
+  }
+  .border-spacing-2 {
+    --tw-border-spacing-x: calc(var(--spacing) * 2);
+    --tw-border-spacing-y: calc(var(--spacing) * 2);
+    border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
+  }
+  .border-spacing-10 {
+    --tw-border-spacing-x: calc(var(--spacing) * 10);
+    --tw-border-spacing-y: calc(var(--spacing) * 10);
+    border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
+  }
+  .border-spacing-y-2 {
+    --tw-border-spacing-y: calc(var(--spacing) * 2);
+    border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
   }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
@@ -386,9 +438,6 @@
   .gap-16 {
     gap: calc(var(--spacing) * 16);
   }
-  .gap-20 {
-    gap: calc(var(--spacing) * 20);
-  }
   .overflow-x-auto {
     overflow-x: auto;
   }
@@ -406,15 +455,40 @@
     border-style: var(--tw-border-style);
     border-width: 2px;
   }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
   .border-b-2 {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 2px;
   }
+  .border-blue-200 {
+    border-color: var(--color-blue-200);
+  }
+  .border-blue-300 {
+    border-color: var(--color-blue-300);
+  }
+  .border-ink-soft {
+    border-color: var(--color-ink-soft);
+  }
+  .border-line {
+    border-color: var(--color-line);
+  }
+  .border-purple {
+    border-color: var(--color-purple);
+  }
   .border-white {
     border-color: var(--color-white);
   }
+  .bg-gray-100 {
+    background-color: var(--color-gray-100);
+  }
   .bg-gray-300 {
     background-color: var(--color-gray-300);
+  }
+  .bg-line {
+    background-color: var(--color-line);
   }
   .bg-orange {
     background-color: var(--color-orange);
@@ -446,6 +520,24 @@
   .object-cover {
     object-fit: cover;
   }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-52 {
+    padding: calc(var(--spacing) * 52);
+  }
+  .p-100 {
+    padding: calc(var(--spacing) * 100);
+  }
   .px-5 {
     padding-inline: calc(var(--spacing) * 5);
   }
@@ -457,9 +549,6 @@
   }
   .px-\[5\%\] {
     padding-inline: 5%;
-  }
-  .px-\[10\%\] {
-    padding-inline: 10%;
   }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
@@ -487,6 +576,9 @@
   }
   .text-center {
     text-align: center;
+  }
+  .text-left {
+    text-align: left;
   }
   .font-body {
     font-family: var(--font-body);
@@ -609,12 +701,23 @@
     .hover\:border-line:hover {
       border-color: var(--color-line);
     }
+    .hover\:bg-amber-800:hover {
+      background-color: var(--color-amber-800);
+    }
+    .hover\:bg-focus:hover {
+      background-color: var(--color-focus);
+    }
+    .hover\:bg-gray-100:hover {
+      background-color: var(--color-gray-100);
+    }
+    .hover\:bg-gray-200:hover {
+      background-color: var(--color-gray-200);
+    }
+    .hover\:bg-line:hover {
+      background-color: var(--color-line);
+    }
     .hover\:opacity-70:hover {
       opacity: 70%;
-    }
-    .hover\:outline-1:hover {
-      outline-style: var(--tw-outline-style);
-      outline-width: 1px;
     }
   }
   .focus-visible\:outline-purple-dark:focus-visible {
@@ -654,9 +757,6 @@
     .lg\:mt-0 {
       margin-top: 0px;
     }
-    .lg\:block {
-      display: block;
-    }
     .lg\:flex {
       display: flex;
     }
@@ -665,12 +765,6 @@
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .lg\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .lg\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,1fr\)\] {
-      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     }
     .lg\:justify-center {
       justify-content: center;
@@ -731,6 +825,16 @@
   to {
     transform: translateY(var(--shift));
   }
+}
+@property --tw-border-spacing-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-spacing-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
 }
 @property --tw-translate-x {
   syntax: "*";
@@ -873,6 +977,8 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-border-spacing-x: 0;
+      --tw-border-spacing-y: 0;
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
